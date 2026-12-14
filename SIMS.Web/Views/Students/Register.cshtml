@@ -1,0 +1,35 @@
+@model StudentEntity
+@{
+    ViewData["Title"] = "Register Student";
+}
+
+<div class="card shadow-sm border-0 mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-primary text-white"><h5 class="mb-0">Register New Student</h5></div>
+    <div class="card-body">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <form asp-action="Register" method="post">
+            <div class="mb-3">
+                <label class="form-label">Student ID</label>
+                <input asp-for="StudentId" class="form-control" placeholder="STU-100001" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input asp-for="FullName" class="form-control" placeholder="Nguyen Van A" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="student@uni.edu.vn" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Major</label>
+                <input asp-for="Major" class="form-control" placeholder="Computer Science" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">GPA (0.0 - 4.0)</label>
+                <input asp-for="Gpa" type="number" step="0.01" min="0" max="4" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-success">Save Student</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

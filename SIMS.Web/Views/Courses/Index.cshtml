@@ -1,0 +1,46 @@
+@model IReadOnlyList<Course>
+@{
+    ViewData["Title"] = "Course Management";
+}
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white"><h5 class="mb-0">University Courses</h5></div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr><th>Code</th><th>Title</th><th>Credits</th><th>Max Capacity</th><th>Instructor</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">@c.CourseCode</td>
+                                <td>@c.Title</td>
+                                <td>@c.Credits</td>
+                                <td>@c.MaxCapacity</td>
+                                <td>@c.InstructorId</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-primary text-white"><h6 class="mb-0">Assign Student to Course</h6></div>
+                <div class="card-body">
+                    <form asp-action="AssignStudent" method="post">
+                        <div class="mb-2"><input name="studentId" class="form-control" placeholder="Student ID (e.g. STU-000001)" required /></div>
+                        <div class="mb-2"><input name="courseCode" class="form-control" placeholder="Course Code (e.g. CS101)" required /></div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100">Assign Student</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

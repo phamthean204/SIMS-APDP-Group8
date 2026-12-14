@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "RBAC Login";
+}
+
+<div class="card shadow-sm border-0 mx-auto mt-4" style="max-width: 440px;">
+    <div class="card-header bg-dark text-white"><h5 class="mb-0">SIMS Authentication (RBAC)</h5></div>
+    <div class="card-body">
+        @if (ViewBag.Error is string err)
+        {
+            <div class="alert alert-danger">@err</div>
+        }
+        <form asp-action="Login" method="post">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="admin@uni.edu.vn" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" value="Admin@123" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </form>
+        <hr />
+        <div class="small text-muted">
+            <strong>Demo Accounts:</strong><br />
+            Admin: <code>admin@uni.edu.vn</code> / <code>Admin@123</code><br />
+            Faculty: <code>faculty@uni.edu.vn</code> / <code>Faculty@123</code><br />
+            Student: <code>student@uni.edu.vn</code> / <code>Student@123</code>
+        </div>
+    </div>
+</div>
